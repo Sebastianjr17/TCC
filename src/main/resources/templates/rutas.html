@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rutas - TCC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background:#f5f5f5; font-family: system-ui, sans-serif; }
+        .box {
+            max-width: 1100px;
+            margin: 25px auto;
+            background:white;
+            padding:25px;
+            border-radius:18px;
+            box-shadow:0 5px 20px rgba(0,0,0,.08);
+        }
+        .btn-tcc{background:#FFD000;border:none;font-weight:bold;}
+        .btn-tcc:hover{background:#e0b600;}
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Rutas</h2>
+
+    <!-- FORM PARA CREAR RUTA: solo operador o admin -->
+    <form action="/rutas/crear" method="POST" class="row g-3 mb-4"
+          th:if="${rolUsuario == 'operador' or rolUsuario == 'admin'}">
+
+        <div class="col-md-4">
+            <label class="form-label">Nombre de la ruta</label>
+            <input type="text" name="nombre" class="form-control" required>
+        </div>
+
+        <div class="col-md-8">
+            <label class="form-label">Paradas (una por línea)</label>
+            <textarea name="paradasTexto" class="form-control" rows="3"
+                      placeholder="Calle 50 #10&#10;Carrera 20&#10;Av. Principal 123" required></textarea>
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-tcc">Crear ruta</button>
+        </div>
+    </form>
+
+    <!-- LISTADO DE RUTAS -->
+    <h4>Rutas creadas</h4>
+
+    <div th:if="${#lists.isEmpty(rutas)}" class="alert alert-info mt-3">
+        Aún no hay rutas creadas.
+    </div>
+
+    <div class="row mt-3" th:each="r : ${rutas}">
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 th:text="${r.nombre}"></h5>
+                    <ul class="mb-0">
+                        <li th:each="p : ${r.paradas}" th:text="${p}"></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="/index" class="btn btn-secondary mt-3">Volver</a>
+</div>
+
+</body>
+</html>
+

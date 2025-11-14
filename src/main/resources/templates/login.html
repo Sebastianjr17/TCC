@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>TCC - Login</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<style>
+		body {
+			background-color: #f5f5f5;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+		}
+
+		.login-card {
+			max-width: 500px;
+			width: 100%;
+			padding: 40px;
+			background: #ffffff;
+			border-radius: 16px;
+			box-shadow: 0 12px 50px rgba(0, 0, 0, 0.1);
+			text-align: center;
+			transform: translateY(0);
+			transition: all 0.3s ease;
+		}
+
+		.login-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 15px 70px rgba(0, 0, 0, 0.2);
+		}
+
+		/* LOGO TCC */
+		.logo {
+			font-size: 45px;
+			font-weight: 900;
+			letter-spacing: 3px;
+			color: #111;
+			background: #FFD000;
+			padding: 15px 30px;
+			border-radius: 12px;
+			display: inline-block;
+			margin-bottom: 25px;
+		}
+
+		h2 {
+			margin-bottom: 30px;
+			font-size: 24px;
+			color: #111;
+		}
+
+		.form-label {
+			text-align: left;
+			font-weight: 600;
+			color: #333;
+			margin-bottom: 5px;
+		}
+
+		.form-control {
+			border-radius: 10px;
+			border: 1px solid #ccc;
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+			padding: 12px;
+			font-size: 16px;
+			transition: all 0.2s ease;
+		}
+
+		.form-control:focus {
+			border-color: #FFD000;
+			box-shadow: 0 0 8px rgba(255, 208, 0, 0.5);
+		}
+
+		.btn-tcc {
+			background-color: #FFD000;
+			font-weight: bold;
+			border: none;
+			color: #111;
+			padding: 14px;
+			font-size: 16px;
+			border-radius: 10px;
+			transition: all 0.3s ease;
+		}
+
+		.btn-tcc:hover {
+			background-color: #e0b600;
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+		}
+
+		.text-muted {
+			font-size: 14px;
+			color: #777;
+		}
+
+		a {
+			text-decoration: none;
+			color: #777;
+			font-size: 14px;
+			transition: color 0.3s;
+		}
+
+		a:hover {
+			color: #FFD000;
+		}
+
+		.text-center.mt-3 {
+			margin-top: 30px;
+		}
+
+		.mt-3 {
+			margin-top: 30px;
+		}
+
+		@media (max-width: 576px) {
+			.login-card {
+				padding: 30px;
+				margin: 20px;
+			}
+
+			.logo {
+				font-size: 35px;
+			}
+
+			h2 {
+				font-size: 22px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="login-card">
+		<div class="logo">TCC</div>
+
+		<h2>Iniciar Sesión</h2>
+
+		<!-- Mostrar errores -->
+		<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+		<form action="/usuarios/ingresar" method="POST">
+
+			<div class="mb-3">
+				<label class="form-label">Correo electrónico</label>
+				<input type="email" class="form-control" name="correo" required>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Contraseña</label>
+				<input type="password" class="form-control" name="clave" required>
+			</div>
+
+			<button type="submit" class="btn btn-tcc w-100">Ingresar</button>
+		</form>
+
+		<div class="text-center mt-3">
+			<a href="/usuarios/cambiar-contrasena">¿Olvidaste tu contraseña?</a><br>
+			<a href="/usuarios/registro">Crear cuenta</a>
+		</div>
+	</div>
+
+</body>
+
+</html>

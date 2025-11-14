@@ -1,0 +1,13 @@
+package com.TCC.app;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class TCCApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
